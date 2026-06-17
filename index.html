@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aniket Munde — LLM Compression &amp; Agentic AI Research Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="noise"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="logo">AM</span>
+    <nav class="topnav">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="cta-small" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <p class="eyebrow">AI Research Engineer · Hof, Germany</p>
+      <h1 class="hero-title">Aniket Munde</h1>
+      <p class="hero-sub">I make large language and vision models smaller, faster, and just as capable — then put them to work in agents that run on the hardware in front of you.</p>
+
+      <div class="compress-demo" aria-label="Model compression result animation">
+        <div class="compress-row">
+          <span class="compress-label">TerraMind, before pruning</span>
+          <span class="compress-value mono" data-value="1720.6">1720.6M params</span>
+        </div>
+        <div class="compress-track">
+          <div class="compress-bar compress-bar--before"></div>
+          <div class="compress-bar compress-bar--after"></div>
+        </div>
+        <div class="compress-row">
+          <span class="compress-label">After 34% structured pruning</span>
+          <span class="compress-value mono accent" data-value="1135.6">1135.6M params</span>
+        </div>
+        <div class="compress-result">
+          <span class="result-pill">83% <i class="arrow">→</i> 95% accuracy</span>
+          <span class="result-pill">VRAM significantly reduced</span>
+        </div>
+      </div>
+
+      <div class="hero-links">
+        <a href="https://github.com/AniketMunde" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/munde-aniket" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.researchgate.net/profile/Aniket-Munde-2" target="_blank" rel="noopener">ResearchGate</a>
+        <a href="mailto:aniketmunde400@gmail.com">Email</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED PROJECT ============ -->
+  <section class="featured" id="featured">
+    <div class="section-inner">
+      <p class="eyebrow">Featured build</p>
+      <h2 class="section-title">Compress-then-Deploy</h2>
+      <p class="featured-tag">An agentic research assistant running entirely on a model I pruned myself</p>
+
+      <div class="featured-grid">
+        <div class="featured-text">
+          <p>A production-style pipeline that takes an open-weight LLM, prunes it with dependency-aware structured pruning (depth, width, and drop-one ablation scoring), quantizes it to GGUF/INT4, and serves it through FastAPI and vLLM — no external API calls.</p>
+          <p>On top of the compressed model sits a hybrid retrieval system (BM25 + dense embeddings + cross-encoder reranking) over 100+ arXiv papers on LLM compression, and a LangGraph agent that answers research questions about pruning strategies using only the self-hosted model.</p>
+          <p>A live Gradio dashboard tracks the full picture: parameter reduction, perplexity delta, latency speedup, VRAM savings, and RAG faithfulness scores — every claim backed by a number the pipeline produced itself.</p>
+          <div class="tag-row">
+            <span class="tag">PyTorch</span>
+            <span class="tag">vLLM</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">LangGraph</span>
+            <span class="tag">ChromaDB</span>
+            <span class="tag">RAGAS</span>
+            <span class="tag">Gradio</span>
+          </div>
+        </div>
+
+        <div class="featured-stats">
+          <div class="stat-card">
+            <span class="stat-value mono">28 → 20</span>
+            <span class="stat-label">transformer layers (depth pruning)</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value mono">~30%</span>
+            <span class="stat-label">parameter reduction</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value mono">Q4_K_M</span>
+            <span class="stat-label">GGUF / INT4 quantization target</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value mono">100+</span>
+            <span class="stat-label">arXiv papers indexed for RAG</span>
+          </div>
+        </div>
+      </div>
+
+      <a class="repo-link" href="https://github.com/AniketMunde/compress-then-deploy" target="_blank" rel="noopener">
+        View on GitHub <i class="arrow">→</i>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="work" id="work">
+    <div class="section-inner">
+      <p class="eyebrow">Experience</p>
+      <h2 class="section-title">Where this comes from</h2>
+
+      <ol class="timeline">
+        <li class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-date mono">2025 — 2026</span>
+            <span class="timeline-place">DLR · Data Science Dept, Jena</span>
+          </div>
+          <div class="timeline-body">
+            <h3>AI Research Assistant — LLM System Optimization</h3>
+            <p>Structured pruning and reasoning-focused optimization of Qwen3, Phi-4, LLaVA, and TerraMind. Built benchmarking workflows with PyTorch, vLLM, and lm-eval-harness across BBH, MATH-Hard, MuSR, and MMLU-Pro. Improved TerraMind classification accuracy from 83% to 95% on a 34%-pruned multimodal model. Co-authored a paper targeted for IJCAI / ICML.</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-date mono">04 — 07 / 2025</span>
+            <span class="timeline-place">DLR · Air Transport Dept, Hamburg</span>
+          </div>
+          <div class="timeline-body">
+            <h3>AI Research Assistant — ML &amp; Transformer Systems</h3>
+            <p>Spatiotemporal pipelines for air traffic trajectory forecasting. XGBoost and regression models for takeoff-time prediction. Custom evaluation metrics (XTE, ATE, HE) and transformer-based trajectory prediction experiments.</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-date mono">2021 — 2022</span>
+            <span class="timeline-place">Accenture, Pune</span>
+          </div>
+          <div class="timeline-body">
+            <h3>Application Development Associate</h3>
+            <p>Python ETL automation across enterprise backend systems. Linux-based monitoring and operational tooling. SAP Basis collaboration with SAP ABAP teams.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="projects" id="projects">
+    <div class="section-inner">
+      <p class="eyebrow">Selected projects</p>
+      <h2 class="section-title">What I've built</h2>
+
+      <div class="project-grid">
+
+        <article class="project-card">
+          <h3>JobCopilot AI</h3>
+          <p class="project-kicker">Multi-agent job discovery &amp; career intelligence platform</p>
+          <p>A 10-agent system that reads a resume, searches live European job postings across Adzuna, Jooble, Arbeitnow, Remotive and Berlin Startup Jobs, and produces tailored application material — cover letters, recruiter outreach, ATS-aligned resume edits.</p>
+          <p>Matching runs on BAAI/bge-small-en-v1.5 embeddings with MS-MARCO cross-encoder reranking, scored against skills, experience, and education.</p>
+          <div class="tag-row">
+            <span class="tag">FastAPI</span><span class="tag">Streamlit</span><span class="tag">LangGraph</span><span class="tag">RAG</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Agentic Manufacturing Simulator</h3>
+          <p class="project-kicker">Multi-agent RL for warehouse navigation</p>
+          <p>Custom Gymnasium environments with dynamic obstacles, pickup-dropoff tasks, and failure recovery. Four cooperating agents — Planner, Executor, Evaluator, Recovery — handle task assignment and re-planning. FastAPI and Streamlit interfaces compare PPO against baseline policies in real time.</p>
+          <div class="tag-row">
+            <span class="tag">Gymnasium</span><span class="tag">PPO</span><span class="tag">FastAPI</span><span class="tag">Streamlit</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>VLM Evaluation on UML Diagrams</h3>
+          <p class="project-kicker">Benchmarking Qwen2-VL, LLaVA-1.6, and Kosmos-2</p>
+          <p>An evaluation pipeline for diagram-to-text generation, semantic search, and Q&amp;A across vision-language models, scored against a hand-written 100-question ground truth using GPT-4o-mini as judge. Chain-of-thought prompting improved reasoning accuracy across all three models.</p>
+          <div class="tag-row">
+            <span class="tag">Qwen2-VL</span><span class="tag">LLaVA-1.6</span><span class="tag">Kosmos-2</span><span class="tag">PyTorch</span>
+          </div>
+          <a class="card-link" href="https://github.com/AniketMunde/Evalution-of-Vision-Language-Models-on-UML-Diagram-" target="_blank" rel="noopener">Repository <i class="arrow">→</i></a>
+        </article>
+
+        <article class="project-card">
+          <h3>Quality Inspection with Niryo Ned2</h3>
+          <p class="project-kicker">Robotic arm + real-time defect detection</p>
+          <p>Fine-tuned YOLOv8 and MobileNet-SSD for high-precision defect classification, integrated with a Niryo Ned2 robotic arm for automated pick-and-sort quality inspection workflows.</p>
+          <div class="tag-row">
+            <span class="tag">YOLOv8</span><span class="tag">MobileNet-SSD</span><span class="tag">OpenCV</span>
+          </div>
+          <a class="card-link" href="https://github.com/AniketMunde/Quality-Inspection-using-Niryo" target="_blank" rel="noopener">Repository <i class="arrow">→</i></a>
+        </article>
+
+        <article class="project-card">
+          <h3>Agentic Document Intelligence Assistant</h3>
+          <p class="project-kicker">RAG over PDFs with open-weight models</p>
+          <p>A retrieval-augmented generation pipeline for semantic search and Q&amp;A over PDF documents, built on Falcon-7B with ChromaDB vector storage and a Chainlit/Streamlit interface.</p>
+          <div class="tag-row">
+            <span class="tag">LangChain</span><span class="tag">Falcon-7B</span><span class="tag">ChromaDB</span>
+          </div>
+          <a class="card-link" href="https://github.com/AniketMunde/PDF-RAG-Chatbot-using-Hugging-Face-LangChain" target="_blank" rel="noopener">Repository <i class="arrow">→</i></a>
+        </article>
+
+        <article class="project-card">
+          <h3>Credit Card Approval Prediction</h3>
+          <p class="project-kicker">Explainable ML on tabular data</p>
+          <p>Logistic Regression, Decision Tree, and Random Forest models for credit approval prediction, with SHAP and LIME used to explain individual predictions and build trust in model decisions.</p>
+          <div class="tag-row">
+            <span class="tag">Scikit-learn</span><span class="tag">SHAP</span><span class="tag">LIME</span>
+          </div>
+          <a class="card-link" href="https://github.com/AniketMunde/Credit-card-approval-using-machine-learning-and-data-mining-" target="_blank" rel="noopener">Repository <i class="arrow">→</i></a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <section class="publications" id="publications">
+    <div class="section-inner">
+      <p class="eyebrow">Publications</p>
+      <h2 class="section-title">Research output</h2>
+      <p class="pub-intro">Four conference papers on ResearchGate, spanning robotics, explainable ML, vision-language models, and business automation.</p>
+
+      <div class="pub-list">
+
+        <a class="pub-row" href="https://www.researchgate.net/publication/388499054_Evaluation_of_Vision_Language_Model_on_UML_Diagrams" target="_blank" rel="noopener">
+          <div class="pub-main">
+            <h3>Evaluation of Vision Language Model on UML Diagrams</h3>
+            <p class="pub-meta">Conference Paper · January 2025</p>
+          </div>
+          <div class="pub-figures">
+            <span class="pub-figure"><span class="mono">973</span> reads</span>
+            <span class="pub-figure accent"><span class="mono">7</span> citations</span>
+          </div>
+        </a>
+
+        <a class="pub-row" href="https://www.researchgate.net/publication/388887146_Quality_Inspection_using_Niryo_robot" target="_blank" rel="noopener">
+          <div class="pub-main">
+            <h3>Quality Inspection using Niryo Robot</h3>
+            <p class="pub-meta">Conference Paper · February 2025 · with N. Shah, A. Deshpande</p>
+          </div>
+          <div class="pub-figures">
+            <span class="pub-figure"><span class="mono">250</span> reads</span>
+          </div>
+        </a>
+
+        <a class="pub-row" href="https://www.researchgate.net/publication/388556957_Credit_Card_Approval_Prediction_using_Data_Mining_and_Machine_Learning" target="_blank" rel="noopener">
+          <div class="pub-main">
+            <h3>Credit Card Approval Prediction using Data Mining and Machine Learning</h3>
+            <p class="pub-meta">Conference Paper · January 2025</p>
+          </div>
+          <div class="pub-figures">
+            <span class="pub-figure"><span class="mono">630</span> reads</span>
+            <span class="pub-figure accent"><span class="mono">1</span> citation</span>
+          </div>
+        </a>
+
+        <a class="pub-row" href="https://www.researchgate.net/publication/388921754_RPA_Integration_with_Artificial_Intelligence_in_Business" target="_blank" rel="noopener">
+          <div class="pub-main">
+            <h3>RPA Integration with Artificial Intelligence in Business</h3>
+            <p class="pub-meta">Conference Paper · July 2024</p>
+          </div>
+          <div class="pub-figures">
+            <span class="pub-figure"><span class="mono">225</span> reads</span>
+            <span class="pub-figure accent"><span class="mono">1</span> citation</span>
+          </div>
+        </a>
+
+      </div>
+
+      <a class="repo-link" href="https://www.researchgate.net/profile/Aniket-Munde-2" target="_blank" rel="noopener">
+        Full profile on ResearchGate <i class="arrow">→</i>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="skills" id="skills">
+    <div class="section-inner">
+      <p class="eyebrow">Toolbox</p>
+      <h2 class="section-title">Stack</h2>
+
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Foundation models &amp; optimization</h3>
+          <p>Structured / unstructured pruning, LoRA, QLoRA, knowledge distillation, GGUF / INT4 quantization, vLLM, multimodal transformers</p>
+        </div>
+        <div class="skill-group">
+          <h3>Agentic AI &amp; GenAI</h3>
+          <p>LangGraph, LangChain, RAG pipelines, tool calling, MCP, prompt engineering</p>
+        </div>
+        <div class="skill-group">
+          <h3>Retrieval &amp; evaluation</h3>
+          <p>FAISS, ChromaDB, OpenSearch, hybrid search (BM25 + dense), cross-encoder reranking, lm-eval-harness, RAGAS</p>
+        </div>
+        <div class="skill-group">
+          <h3>Systems &amp; MLOps</h3>
+          <p>PyTorch, TensorFlow, FastAPI, Docker, Linux, SLURM, multi-GPU training, AWS Bedrock, SageMaker, MLflow</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <footer class="contact" id="contact">
+    <div class="section-inner">
+      <h2 class="contact-title">Let's talk</h2>
+      <p class="contact-sub">Based in Hof, Germany — open to roles across the EU in LLM compression, agentic AI, and applied research.</p>
+      <div class="contact-links">
+        <a href="mailto:aniketmunde400@gmail.com" class="contact-link">aniketmunde400@gmail.com</a>
+        <a href="https://github.com/AniketMunde" target="_blank" rel="noopener" class="contact-link">GitHub</a>
+        <a href="https://www.linkedin.com/in/munde-aniket" target="_blank" rel="noopener" class="contact-link">LinkedIn</a>
+        <a href="https://www.researchgate.net/profile/Aniket-Munde-2" target="_blank" rel="noopener" class="contact-link">ResearchGate</a>
+      </div>
+      <p class="copyright">Aniket Munde · 2026</p>
+    </div>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
