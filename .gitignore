@@ -1,0 +1,9 @@
+node_modules/
+dist/
+local-media.json
+.qa/
+*.mp4
+*.mov
+*.webm
+.DS_Store
+CONTENT_REVIEW.md
