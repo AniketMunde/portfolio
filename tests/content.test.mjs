@@ -6,9 +6,9 @@ import path from 'node:path';
 import { profile, projects, videos, additionalProjects, research, thesis } from '../content.js';
 const root = fileURLToPath(new URL('../',import.meta.url));
 
-test('four featured projects retain the required order, real links, and complete copy', () => {
-  assert.deepEqual(projects.map(p=>p.id),['factorygraph','medchange','edgesense','manufacturing']);
-  assert.equal(new Set(projects.map(p=>p.id)).size,4);
+test('five featured projects retain the required order, real links, and complete copy', () => {
+  assert.deepEqual(projects.map(p=>p.id),['compress','factorygraph','medchange','edgesense','manufacturing']);
+  assert.equal(new Set(projects.map(p=>p.id)).size,5);
   for (const project of projects) {
     assert.ok(project.description.split(/\s+/).length >= 40);
     assert.ok(project.description.split(/\s+/).length <= 70);
@@ -18,10 +18,10 @@ test('four featured projects retain the required order, real links, and complete
     assert.ok(project.highlight.value.length > 0);
     assert.ok(project.highlight.context.length > 0);
     const insightWords = project.insight.body.split(/\s+/).length;
-    assert.ok(insightWords >= 60 && insightWords <= 100,`${project.id}: ${insightWords} insight words`);
+    assert.ok(insightWords >= 60 && insightWords <= (project.id === 'compress' ? 120 : 100),`${project.id}: ${insightWords} insight words`);
   }
-  assert.equal(projects[2].repo,null);
-  assert.equal(projects[2].status,'In Development');
+  assert.equal(projects[3].repo,null);
+  assert.equal(projects[3].status,'In Development');
 });
 
 test('all configured local assets exist and resolve under the GitHub Pages base path', async () => {

@@ -14,6 +14,12 @@ export const profile = {
 };
 /** @type {Project[]} */
 export const projects = [
+  { id: 'compress', title: 'Compress-then-Deploy', subtitle: 'Foundation model optimization & efficient inference engineering',
+    description: 'An evidence-driven AI research platform connecting scientific literature with foundation model compression, parameter-efficient fine-tuning, benchmarking, and local deployment. I developed an integrated engineering workbench to evaluate pruning, quantization, LoRA, and QLoRA under explicit quality and resource constraints, with independent evaluation, reproducible experiments, and verified deployment artifacts.',
+    stack: ['PyTorch', 'Transformers', 'CUDA', 'LoRA/QLoRA', 'GGUF', 'llama.cpp', 'RAG', 'FastAPI', 'Gradio'], repo: 'https://github.com/AniketMunde/Compress-then-deploy', image: 'assets/compress-cover-final-1200.webp', imageSmall: 'assets/compress-cover-final-640.webp',
+    alt: 'Supplied Compress-then-Deploy cover showing research, model optimization, evaluation, and local deployment', caption: 'Supplied project cover · optimization pipeline', note: 'Controlled local model evaluation; broader architecture-level validation remains ongoing.',
+    highlight: { value: '61.1% model file-size reduction', context: 'Q4 GGUF · +4.81% independent test perplexity' },
+    insight: { title: 'How far can we compress a foundation model without sacrificing its usability?', body: 'The central engineering challenge was determining which optimization strategies deliver meaningful resource savings while preserving model quality. I evaluated structured pruning, weight sparsification, GGUF quantization, and GPU-based LoRA and QLoRA recovery using independent quality measurements.\n\nThe selected four-bit artifact achieved a 61.1% file-size reduction, from 270.89 MB to 105.45 MB, with a 4.81% increase in test perplexity. Aggressive pruning and sparsification candidates that failed quality constraints were rejected.\n\nThe key lesson: effective model compression is a constrained optimization problem involving architecture, numerical precision, model quality, and deployment requirements—not simply reducing parameter counts.' } },
   { id: 'factorygraph', title: 'FactoryGraph AI', subtitle: 'Industrial predictive maintenance & AI systems engineering',
     description: 'FactoryGraph AI is an end-to-end industrial AI research platform that predicts machine-failure risk and connects predictions with historical sensor data and maintenance records to support better decision-making. Using Microsoft’s synthetic predictive-maintenance dataset, I evaluated traditional machine learning against advanced tabular and time-series foundation models, retained the simpler approach when added complexity showed no clear benefit, and built an interactive dashboard for investigating machine risks and supporting evidence.',
     stack: ['LightGBM', 'Chronos-2', 'Kumo', 'Neo4j', 'FastAPI', 'Next.js'], repo: 'https://github.com/AniketMunde/FactoryGraph-AI-Showcase', image: 'assets/factorygraph-cover-final-1200.webp', imageSmall: 'assets/factorygraph-cover-final-640.webp',
@@ -42,6 +48,7 @@ export const projects = [
 // Approved public demos only. The development server supplies local recordings separately.
 /** @type {Record<string, Demo>} */
 export const videos = {
+  compress: { kind: 'drive', url: 'https://drive.google.com/file/d/1RKzQ3e3crYW-ij_RpiSs_kFTCsB6M-Gs/preview', aspectRatio: '16 / 9' },
   factorygraph: { kind: 'drive', url: 'https://drive.google.com/file/d/1tPoqI9Y18MBTBSjRwqyamhXHazeECDbY/preview', aspectRatio: '1904 / 908' },
   medchange: { kind: 'drive', url: 'https://drive.google.com/file/d/1rtnBEnr-WwH34Q5W3sdsKHJI_xpl7_6k/preview', aspectRatio: '1890 / 896' },
   manufacturing: { kind: 'drive', url: 'https://drive.google.com/file/d/1k6g_rojrpaF1-crymndVHMR-yineRUpD/preview', aspectRatio: '1888 / 894' },

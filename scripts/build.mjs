@@ -6,6 +6,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = path.join(root, 'dist');
 if (path.dirname(dist) !== path.resolve(root)) throw new Error('Invalid build directory');
 const allowedAssets = new Set(['favicon.svg','aniket-400.webp','aniket-640.webp','aniket-munde-cv.pdf','factorygraph.webp','manufacturing.webp','social-preview.png']);
+for (const width of [640,1200]) allowedAssets.add(`compress-cover-final-${width}.webp`);
 for (const project of ['factorygraph','medchange','edgesense','manufacturing']) for (const width of [640,1200]) allowedAssets.add(`${project}-cover-${width}.webp`);
 for (const project of ['factorygraph','medchange','edgesense','manufacturing']) for (const width of [640,1200]) allowedAssets.add(`${project}-cover-final-${width}.webp`);
 allowedAssets.add('social-preview-v2.png');

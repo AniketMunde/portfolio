@@ -13,7 +13,7 @@ const chevronIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
 /** @param {string} url */
 const projectRepositoryLink = url => `<a class="repo-button" href="${escapeHTML(url)}" target="_blank" rel="noopener">${githubIcon}<span>GitHub</span></a>`;
 /** @param {import('./content.js').Project} project */
-const engineeringInsight = project => `<details class="project-insight"><summary><span>Behind the Engineering</span><span class="insight-toggle" aria-hidden="true">${chevronIcon}</span></summary><div class="insight-body"><h4>${escapeHTML(project.insight.title)}</h4><p>${escapeHTML(project.insight.body)}</p></div></details>`;
+const engineeringInsight = project => `<details class="project-insight"><summary><span>Behind the Engineering</span><span class="insight-toggle" aria-hidden="true">${chevronIcon}</span></summary><div class="insight-body"><h4>${escapeHTML(project.insight.title)}</h4>${project.insight.body.split('\n\n').map(paragraph => `<p>${escapeHTML(paragraph)}</p>`).join('')}</div></details>`;
 element('#intro').textContent = profile.intro;
 element('#hero-links').innerHTML = `${link(profile.cv, 'View CV', 'button primary')}${link(profile.github, 'GitHub', 'social-link')}${link(profile.linkedin, 'LinkedIn', 'social-link')}${link(`mailto:${profile.email}`, 'Email', 'social-link')}`;
 element('#contact-links').innerHTML = `${link(profile.github,'GitHub')}${link(profile.linkedin,'LinkedIn')}${link(profile.scholar,'Google Scholar')}${link(profile.researchgate,'ResearchGate')}${link(profile.cv,'View CV · PDF')}`;
