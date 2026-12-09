@@ -7,7 +7,7 @@ import { profile, projects, videos, additionalProjects, research, thesis } from 
 const root = fileURLToPath(new URL('../',import.meta.url));
 
 test('five featured projects retain the required order, real links, and complete copy', () => {
-  assert.deepEqual(projects.map(p=>p.id),['compress','factorygraph','medchange','edgesense','manufacturing']);
+  assert.deepEqual(projects.map(p=>p.id),['factorygraph','medchange','edgesense','manufacturing','compress']);
   assert.equal(new Set(projects.map(p=>p.id)).size,5);
   for (const project of projects) {
     assert.ok(project.description.split(/\s+/).length >= 40);
@@ -20,8 +20,8 @@ test('five featured projects retain the required order, real links, and complete
     const insightWords = project.insight.body.split(/\s+/).length;
     assert.ok(insightWords >= 60 && insightWords <= (project.id === 'compress' ? 120 : 100),`${project.id}: ${insightWords} insight words`);
   }
-  assert.equal(projects[3].repo,null);
-  assert.equal(projects[3].status,'In Development');
+  assert.equal(projects[2].repo,null);
+  assert.equal(projects[2].status,'In Development');
 });
 
 test('all configured local assets exist and resolve under the GitHub Pages base path', async () => {
@@ -41,7 +41,7 @@ test('published research and contact links are explicit; no invented metrics or 
   assert.equal(research.poster,null);
   assert.equal(thesis.url,'https://elib.dlr.de/228756/1/Aniket_Munde_Masters_Thesis.pdf');
   assert.equal(new URL(profile.scholar).searchParams.get('user'),'Pd3evIoAAAAJ');
-  assert.ok(additionalProjects.some(p=>p.title==='Compress-then-Deploy'));
+  assert.ok(!additionalProjects.some(p=>p.title==='Compress-then-Deploy'));
   assert.ok(profile.intro.split(/\s+/).length >= 60 && profile.intro.split(/\s+/).length <= 90);
   assert.doesNotMatch(JSON.stringify(projects),/273|86\.5|70\.9|clinical validation|production-ready/i);
 });
