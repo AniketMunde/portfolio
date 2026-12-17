@@ -1,7 +1,7 @@
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { profile, projects } from '../content.js';
+import { profile, projects, education } from '../content.js';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = path.join(root, 'dist');
 if (path.dirname(dist) !== path.resolve(root)) throw new Error('Invalid build directory');
@@ -10,6 +10,7 @@ for (const width of [640,1200]) allowedAssets.add(`compress-cover-final-${width}
 for (const project of ['factorygraph','medchange','edgesense','manufacturing']) for (const width of [640,1200]) allowedAssets.add(`${project}-cover-${width}.webp`);
 for (const project of ['factorygraph','medchange','edgesense','manufacturing']) for (const width of [640,1200]) allowedAssets.add(`${project}-cover-final-${width}.webp`);
 allowedAssets.add('social-preview-v2.png');
+allowedAssets.add('python-course-certificate.pdf');
 const assets = await readdir(path.join(root,'assets'));
 for (const name of assets) {
   if (!allowedAssets.has(name)) throw new Error(`Asset requires explicit public-build approval: ${name}`);
@@ -17,6 +18,7 @@ for (const name of assets) {
 }
 const deployedAssets = new Set([
   profile.photo, profile.photoSmall, profile.cv,
+  ...education.flatMap(entry => entry.certificate ? [entry.certificate] : []),
   'assets/favicon.svg', 'assets/social-preview-v2.png',
   ...projects.flatMap(project => [project.image,project.imageSmall]).filter(Boolean),
 ]);
