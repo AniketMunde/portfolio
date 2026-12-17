@@ -106,6 +106,8 @@ export const experience = [
 /** @type {TimelineEntry[]} */
 export const education = [
   { dates: 'Mar 2024 – Jun 2026', role: 'M.Sc. Artificial Intelligence and Robotics', organization: 'Hof University of Applied Sciences', location: 'Hof, Germany', academicFocus: 'Machine learning, deep learning, robotics, autonomous systems, computer vision, and intelligent decision-making.', thesis: 'Structured Pruning of Large Language Models: Empirical Evaluation of Depth and Width Pruning with Dependency-Aware Design and Failure Analysis.' },
+  { dates: 'Mar 2023 – Feb 2024', role: 'Preparation for Higher Education in Germany', organization: 'Independent academic preparation', location: 'India', description: 'Prepared for postgraduate studies through IELTS, academic documentation and admission requirements; began applying to German universities in October 2023.' },
+  { dates: 'Aug 2022 – Mar 2023', role: 'Core and Advanced Python Programming — Full-Time Training', organization: 'Corecode Programming Academy', location: 'India', description: 'Completed a seven-month full-time course covering Python, object-oriented programming, MySQL, data analysis, introductory machine learning and deep learning, Flask and Django, and a final web-framework project.' },
   { dates: 'Jun 2017 – Jul 2021', role: 'B.E. Electrical Engineering', organization: 'University of Pune', location: 'Pune, India', academicFocus: 'Electrical systems, control engineering, signal processing, digital electronics, and mathematical modelling.', thesis: 'Speed Control of a BLDC Motor Using MATLAB/Simulink.' },
 ];
 export const previousResearch = [
