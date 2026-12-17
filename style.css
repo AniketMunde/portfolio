@@ -447,3 +447,84 @@ body,
   .research-interests h3 { font-size: 1.25rem; }
   .research-interests-list { gap: 8px 20px; }
 }
+
+/* V3 — research engineering visual hierarchy; existing content is unchanged. */
+:root { --reading-width: 67ch; }
+.topbar { background: color-mix(in srgb, var(--bg) 95%, transparent); backdrop-filter: blur(12px); }
+.nav-inner { height: 72px; }
+nav a { font-weight: 500; }
+.hero { gap: clamp(32px, 5vw, 72px); padding-block: 60px 56px; }
+.hero h1 { font-size: clamp(2.7rem, 5.3vw, 4.5rem); line-height: 1.08; letter-spacing: -.06em; }
+.hero-role { font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 600; margin-bottom: 18px; }
+.hero-intro { max-width: var(--reading-width); line-height: 1.75; }
+.hero-links { margin-top: 24px; gap: 12px 20px; }
+.hero-links .button { min-height: 46px; }
+.hero-links .social-link { display: inline-flex; align-items: center; min-height: 44px; }
+.portrait img { border-radius: 12px; }
+.portrait figcaption { letter-spacing: .06em; }
+.identity { padding-block: 32px; gap: 22px 56px; }
+.identity h2 { font-weight: 600; }
+.philosophy-practice { padding-top: 30px; }
+.methodology { padding-top: 20px; }
+.methodology li > span { font-weight: 650; }
+.section { padding-block: 64px; }
+.section-heading { margin-bottom: 28px; }
+.section-heading h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.2; text-wrap: balance; }
+.section-heading > p { max-width: 33ch; }
+.project-grid { gap: 26px; }
+.project-card { border-radius: 12px; }
+.project-content { padding: 24px 26px 0; }
+.project-title-row h3 { font-weight: 650; line-height: 1.3; }
+.project-highlight { min-height: 0; margin-top: 18px; padding: 14px 15px; background: color-mix(in srgb, var(--project-accent, var(--accent)) 7%, var(--surface)); }
+.project-highlight strong { font-size: clamp(1.1rem, 1.7vw, 1.35rem); line-height: 1.35; font-variant-numeric: tabular-nums; }
+.project-description { margin-top: 16px; line-height: 1.7; }
+.project-card .tags { min-height: 0; margin-top: 16px; }
+.project-card .tags li { border-radius: 5px; }
+.project-note { min-height: 0; margin-block: 16px; }
+.project-actions { flex-wrap: wrap; margin-top: auto; }
+.project-insight { margin-top: 18px; }
+.project-insight summary { min-height: 56px; padding-block: 12px; }
+.insight-body p + p { margin-top: 1em; }
+.project-card[data-project=compress] { --project-accent: var(--accent); }
+.research-card { border-top-color: var(--accent); }
+.research-body h3 { text-wrap: pretty; }
+.research-body > p, .thesis-entry p { max-width: var(--reading-width); }
+.expertise-category { padding-block: 20px; }
+.expertise-category h3 { font-weight: 650; }
+.expertise-category p { line-height: 1.75; }
+.timeline li { padding-bottom: 25px; }
+#experience .timeline h4 { line-height: 1.35; }
+#experience .timeline-detail a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+#experience .timeline-detail a:hover { border-color: var(--accent); }
+@media (min-width: 1001px) {
+  #projects.section { padding-block: 64px; }
+  .project-card[data-project=compress] { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; align-items: start; }
+  .project-card[data-project=compress] .project-media { grid-column: 1; grid-row: 1; align-self: start; }
+  .project-card[data-project=compress] .media-caption { grid-column: 1; grid-row: 2; align-self: start; border-bottom: 0; }
+  .project-card[data-project=compress] .project-content { grid-column: 2; grid-row: 1 / 3; align-self: stretch; border-left: 1px solid var(--line); }
+}
+@media (max-width: 1000px) {
+  .hero { padding-block: 48px; }
+  .project-content { padding-inline: 22px; }
+}
+@media (max-width: 700px) {
+  html { scroll-padding-top: 80px; }
+  .nav-inner { height: 68px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 30px 38px; }
+  .hero-copy { grid-row: 1; }
+  .hero h1 { font-size: clamp(2.5rem, 10vw, 3.2rem); }
+  .hero-intro { line-height: 1.7; }
+  .portrait { width: min(230px, 75%); justify-self: center; }
+  .identity { gap: 20px; padding-block: 28px; }
+  .philosophy-practice { padding-top: 0; }
+  .section { padding-block: 44px; }
+  .section-heading { margin-bottom: 22px; }
+  .project-grid { gap: 22px; }
+  .project-content { padding: 20px 20px 0; }
+  .project-highlight strong { font-size: 1.15rem; }
+  .project-note { margin-block: 14px; }
+  .timeline li { padding-bottom: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topbar { backdrop-filter: none; }
+}
