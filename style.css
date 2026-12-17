@@ -498,10 +498,10 @@ nav a { font-weight: 500; }
 #experience .timeline-detail a:hover { border-color: var(--accent); }
 @media (min-width: 1001px) {
   #projects.section { padding-block: 64px; }
-  .project-card[data-project=compress] { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; align-items: start; }
-  .project-card[data-project=compress] .project-media { grid-column: 1; grid-row: 1; align-self: start; }
-  .project-card[data-project=compress] .media-caption { grid-column: 1; grid-row: 2; align-self: start; border-bottom: 0; }
-  .project-card[data-project=compress] .project-content { grid-column: 2; grid-row: 1 / 3; align-self: stretch; border-left: 1px solid var(--line); }
+  .project-card[data-project=compress] { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: stretch; }
+  .project-card[data-project=compress] .project-figure { grid-column: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; background: var(--soft); }
+  .project-card[data-project=compress] .media-caption { border-bottom: 0; }
+  .project-card[data-project=compress] .project-content { grid-column: 2; align-self: stretch; border-left: 1px solid var(--line); }
 }
 @media (max-width: 1000px) {
   .hero { padding-block: 48px; }
