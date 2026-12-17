@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { access, readFile, readdir, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { profile, projects, videos, additionalProjects, research, thesis } from '../content.js';
+import { profile, projects, videos, additionalProjects, research, thesis, education } from '../content.js';
 const root = fileURLToPath(new URL('../',import.meta.url));
 
 test('five featured projects retain the required order, real links, and complete copy', () => {
@@ -27,7 +27,7 @@ test('five featured projects retain the required order, real links, and complete
 test('all configured local assets exist and resolve under the GitHub Pages base path', async () => {
   const html = await readFile(path.join(root,'index.html'),'utf8');
   const assets = [...html.matchAll(/(?:src|href)="(assets\/[^"#]+)"/g)].map(m=>m[1]);
-  assets.push(profile.photo,profile.photoSmall,profile.cv,...projects.flatMap(p=>[p.image,p.imageSmall]).filter(Boolean));
+  assets.push(profile.photo,profile.photoSmall,profile.cv,...education.flatMap(entry=>entry.certificate?[entry.certificate]:[]),...projects.flatMap(p=>[p.image,p.imageSmall]).filter(Boolean));
   for (const asset of assets) {
     assert.equal(new URL(asset,'https://aniketmunde.github.io/portfolio/').pathname,`/portfolio/${asset}`);
     await access(path.join(root,asset));
@@ -110,4 +110,16 @@ test('V2 signature and engineering insights use native accessible markup', async
   assert.equal(social.readUInt32BE(16),1200);
   assert.equal(social.readUInt32BE(20),630);
   assert.match(html,/property="og:image" content="https:\/\/aniketmunde.github.io\/portfolio\/assets\/social-preview-v2.png"/);
+});
+
+
+test('education timeline documents postgraduate preparation and certified Python training', async () => {
+  const training = education.find(entry => entry.organization === 'Corecode Programming Academy');
+  assert.equal(training?.dates, 'Aug 2022 – Mar 2023');
+  assert.equal(training?.certificate, 'assets/python-course-certificate.pdf');
+  assert.ok(education.some(entry => entry.dates === 'Mar 2023 – Feb 2024'));
+  const pdf = await readFile(path.join(root,training.certificate));
+  assert.equal(pdf.toString('ascii',0,5),'%PDF-');
+  const script = await readFile(path.join(root,'script.js'),'utf8');
+  assert.match(script,/View Certificate/);
 });
